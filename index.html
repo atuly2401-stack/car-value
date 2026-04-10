@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValuDrive | Premium Indian Car Valuation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="container">
+        <header class="main-header fade-in">
+            <h1>Valu<span class="gradient-text">Drive</span></h1>
+            <p class="tagline">India's Precision AI Car Price Estimator</p>
+        </header>
+
+        <section id="landing-page" class="card premium-hero fade-in text-center">
+            <div class="ai-badge">✨ Neural Network Valuations</div>
+           
+            <div class="landing-content">
+                <h2 class="hero-title">Unlock Your Car's <br><span class="gradient-text">True Potential</span></h2>
+                <p class="hero-subtitle">Meticulously calculated using 50M+ data points across the Indian automotive market.</p>
+               
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=800" alt="Futuristic Car" class="floating-car">
+                    <div class="scanner-line"></div>
+                    <div class="glow-backdrop"></div>
+                </div>
+
+                <div class="floating-stats">
+                    <div class="stat"><span>99.8%</span> Accuracy</div>
+                    <div class="stat"><span>Live</span> Market Sync</div>
+                </div>
+
+                <button class="btn-primary mt-20 glow-btn" onclick="goToForm()">Initialize AI Scan ➔</button>
+            </div>
+        </section>
+
+        <section id="details-page" class="card hidden fade-in">
+            <div class="back-nav" onclick="goToLanding()">← Abort Scan</div>
+           
+            <div class="form-header">
+                <h3>Vehicle Parameters</h3>
+                <p>Input your vehicle's exact specifications for high-precision telemetry.</p>
+            </div>
+
+            <form id="valuation-form">
+                <div class="row">
+                    <div class="input-group">
+                        <label>Brand</label>
+                        <select id="brand" required><option value="">Select Brand</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>Model</label>
+                        <select id="model" disabled required><option value="">Select Model</option></select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Variant Level</label>
+                        <select id="variant" required>
+                            <option value="base">Base Model</option>
+                            <option value="mid" selected>Mid Variant</option>
+                            <option value="top">Top Model</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Fuel Type</label>
+                        <select id="fuel" required>
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="EV">Electric (EV)</option>
+                            <option value="CNG">CNG</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Reg. Year</label>
+                        <input type="number" id="year" placeholder="2022" min="2010" max="2026" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Ownership</label>
+                        <select id="owner" required>
+                            <option value="1">1st Owner</option>
+                            <option value="2">2nd Owner</option>
+                            <option value="3">3rd Owner or more</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Overall Condition</label>
+                        <select id="condition" required>
+                            <option value="excellent">Excellent (Scratchless)</option>
+                            <option value="good" selected>Good (Minor Wear)</option>
+                            <option value="fair">Fair (Dents/Scratches)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Tyre Condition</label>
+                        <select id="tyres" required>
+                            <option value="new">Almost New (80-100%)</option>
+                            <option value="good" selected>Good (40-80%)</option>
+                            <option value="bad">Needs Replacement</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Color</label>
+                        <select id="color" required>
+                            <option value="white">White</option>
+                            <option value="silver">Silver / Grey</option>
+                            <option value="black">Black</option>
+                            <option value="other">Other (Red, Blue, etc.)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>KMs Driven</label>
+                        <input type="number" id="kms" placeholder="e.g. 35000" required>
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <label>Premium Integrations</label>
+                    <div class="feature-grid">
+                        <label class="feature-toggle">
+                            <input type="checkbox" id="f-sunroof">
+                            <span>Panoramic Sunroof</span>
+                        </label>
+                        <label class="feature-toggle">
+                            <input type="checkbox" id="f-alloys">
+                            <span>Alloy Wheels</span>
+                        </label>
+                        <label class="feature-toggle">
+                            <input type="checkbox" id="f-adas">
+                            <span>ADAS Level 2</span>
+                        </label>
+                        <label class="feature-toggle">
+                            <input type="checkbox" id="f-leather">
+                            <span>Leather Seats</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary mt-20 glow-btn">Calculate Market Value</button>
+            </form>
+        </section>
+
+        <section id="results-page" class="card hidden fade-in">
+            <div class="back-nav" onclick="goToForm()">← Recalibrate</div>
+           
+            <div class="result-content">
+                <h2 id="res-car-name">Car Model</h2>
+                <div class="price-badge">Real-Time Market Estimate</div>
+                <div class="price-box gradient-text">
+                    <span class="currency">₹</span>
+                    <span id="estimated-value">0,00,000</span>
+                </div>
+
+                <div class="comparison-section">
+                    <div class="comp-item">
+                        <div class="comp-label">New Model <span>(2026)</span></div>
+                        <div class="bar-container"><div id="new-bar" class="bar"></div></div>
+                        <span id="res-new-price">₹ 0L</span>
+                    </div>
+                    <div class="comp-item">
+                        <div class="comp-label">Your Vehicle <span>(Current state)</span></div>
+                        <div class="bar-container"><div id="used-bar" class="bar used"></div></div>
+                        <span id="res-your-price">₹ 0L</span>
+                    </div>
+                </div>
+
+                <div class="savings-note">
+                    Algorithm predicts a <strong>12%</strong> value drop in the next 4 quarters.
+                </div>
+            </div>
+        </section>
+
+        <footer class="mini-features">
+            <div>⚡ Quantum Fast</div>
+            <div>Secure Data</div>
+            <div>🇮🇳 Pan India</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
