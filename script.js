@@ -1,3 +1,21 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-analytics.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBKjzs0UcOfTJjGFf1JmZoDiPHmsJZ8kk8",
+  authDomain: "car-value-4184a.firebaseapp.com",
+  projectId: "car-value-4184a",
+  storageBucket: "car-value-4184a.firebasestorage.app",
+  messagingSenderId: "3725270060",
+  appId: "1:3725270060:web:6c7e25dd1ba93b50000589",
+  measurementId: "G-L00H7ENB9D"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const db = getFirestore(app);
+
 // Expanded Database with more brands and models
 const carDatabase = {
     "Maruti Suzuki": { models: ["Swift", "Brezza", "Baleno", "Grand Vitara", "Ertiga", "Fronx", "Jimny"], price: 750000 },
@@ -40,7 +58,7 @@ brandDropdown.addEventListener('change', () => {
 });
 
 // Calculate Value Logic
-mainForm.addEventListener('submit', (e) => {
+mainForm.addEventListener('submit', async (e) => {
     e.preventDefault();
    
     // Core Inputs
@@ -92,6 +110,34 @@ mainForm.addEventListener('submit', (e) => {
     document.getElementById('res-new-price').innerText = `₹ ${(newPrice/100000).toFixed(1)}L`;
     document.getElementById('res-your-price').innerText = `₹ ${(estimatedValue/100000).toFixed(1)}L`;
    
+    // Save to Firebase Firestore
+    try {
+        await addDoc(collection(db, "valuations"), {
+            brand,
+            model: modelDropdown.value,
+            variant,
+            fuel,
+            year,
+            owner,
+            condition,
+            tyres,
+            color,
+            kms,
+            features: {
+                sunroof: document.getElementById('f-sunroof').checked,
+                alloys: document.getElementById('f-alloys').checked,
+                adas: document.getElementById('f-adas').checked,
+                leather: document.getElementById('f-leather').checked,
+            },
+            estimatedValue,
+            newPrice,
+            timestamp: new Date()
+        });
+        console.log("Valuation saved to Firebase successfully!");
+    } catch (error) {
+        console.error("Error adding document: ", error);
+    }
+
     // Transition to Results Page
     document.getElementById('details-page').classList.add('hidden');
     document.getElementById('results-page').classList.remove('hidden');
@@ -104,13 +150,13 @@ mainForm.addEventListener('submit', (e) => {
 });
 
 // --- SPA NAVIGATION FUNCTIONS --- //
-function goToLanding() {
+window.goToLanding = function() {
     document.getElementById('details-page').classList.add('hidden');
     document.getElementById('results-page').classList.add('hidden');
     document.getElementById('landing-page').classList.remove('hidden');
 }
 
-function goToForm() {
+window.goToForm = function() {
     document.getElementById('landing-page').classList.add('hidden');
     document.getElementById('results-page').classList.add('hidden');
     document.getElementById('details-page').classList.remove('hidden');
